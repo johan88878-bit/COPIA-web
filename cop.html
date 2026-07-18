@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon - Diseño Estético</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= DISEÑO ESTÉTICO ================= */
+        :root {
+            --amz-dark: #131921;
+            --amz-light-dark: #232f3e;
+            --amz-orange: #febd69;
+            --amz-orange-hover: #f3a847;
+            --amz-bg: #eaeded;
+            --amz-link: #007185;
+            --amz-link-hover: #c45500;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--amz-bg);
+            color: #0f1111;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN SUPERIOR --- */
+        .header-main {
+            background-color: var(--amz-dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            gap: 20px;
+            height: 64px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: border 0.2s;
+        }
+
+        .logo-container:hover {
+            border: 1px solid white;
+        }
+
+        .logo-container img {
+            width: 105px;
+            object-fit: contain;
+            margin-top: 8px;
+        }
+
+        /* --- BUSCADOR ESTÉTICO --- */
+        .search-container {
+            display: flex;
+            flex: 1;
+            height: 42px;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: white;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-container:focus-within {
+            box-shadow: 0 0 0 3px #f90;
+        }
+
+        .search-select {
+            background-color: #f3f3f3;
+            border: none;
+            border-right: 1px solid #d5d9d9;
+            padding: 0 15px;
+            color: #555;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .search-select:hover {
+            background-color: #dadada;
+            color: #000;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 0 15px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-btn {
+            background-color: var(--amz-orange);
+            border: none;
+            width: 50px;
+            color: #333;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: var(--amz-orange-hover);
+        }
+
+        /* --- MENÚ DERECHO --- */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-item {
+            padding: 8px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: border 0.2s;
+        }
+
+        .nav-item:hover {
+            border: 1px solid white;
+        }
+
+        .nav-line-1 {
+            font-size: 12px;
+            color: #cccccc;
+            line-height: 14px;
+        }
+
+        .nav-line-2 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 15px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cart-container {
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .cart-icon {
+            font-size: 32px;
+            color: white;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 2px;
+            left: 14px;
+            color: var(--amz-orange);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* --- SUBMENÚ --- */
+        .sub-nav {
+            background-color: var(--amz-light-dark);
+            color: white;
+            display: flex;
+            padding: 8px 20px;
+            gap: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sub-nav-item {
+            cursor: pointer;
+            padding: 4px 8px;
+            border: 1px solid transparent;
+            border-radius: 3px;
+        }
+
+        .sub-nav-item:hover {
+            border: 1px solid white;
+        }
+
+        /* --- BANNER PRINCIPAL --- */
+        .hero {
+            width: 100%;
+            height: 450px;
+            background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-gradient {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(to bottom, rgba(234, 237, 237, 0), rgba(234, 237, 237, 1));
+        }
+
+        /* --- TARJETAS (CARDS) --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            padding: 0 24px;
+            max-width: 1500px;
+            margin: -200px auto 40px auto; /* Sube las tarjetas sobre el banner */
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px; /* Bordes suaves */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra elegante */
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #0f1111;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            background-color: #f8f8f8;
+        }
+
+        .card-link {
+            color: var(--amz-link);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: auto;
+            transition: color 0.2s;
+        }
+
+        .card-link:hover {
+            color: var(--amz-link-hover);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header class="header-main">
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo">
+        </div>
+
+        <div class="search-container">
+            <select class="search-select">
+                <option>Todos los departamentos</option>
+                <option>Electrónica</option>
+                <option>Hogar y Cocina</option>
+                <option>Moda</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Buscar en Amazon">
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-item">
+                <div class="nav-line-1">Hola, identifícate</div>
+                <div class="nav-line-2">Cuentas y Listas <i class="fa-solid fa-caret-down" style="font-size: 10px; color: #a7acb2;"></i></div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-line-1">Devoluciones</div>
+                <div class="nav-line-2">y Pedidos</div>
+            </div>
+            <div class="nav-item cart-container" id="cart-btn">
+                <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                <span class="cart-count" id="cart-counter">0</span>
+                <div class="nav-line-2" style="margin-left: 8px; margin-top: 14px;">Carrito</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUBMENÚ -->
+    <nav class="sub-nav">
+        <div class="sub-nav-item"><i class="fa-solid fa-bars" style="margin-right: 5px;"></i> Todo</div>
+        <div class="sub-nav-item">Ofertas del Día</div>
+        <div class="sub-nav-item">Servicio al Cliente</div>
+        <div class="sub-nav-item">Listas</div>
+        <div class="sub-nav-item">Tarjetas de Regalo</div>
+    </nav>
+
+    <!-- BANNER -->
+    <section class="hero">
+        <div class="hero-gradient"></div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <main class="cards-grid">
+        <div class="card">
+            <h2>Tecnología de punta</h2>
+            <img src="https://images.unsplash.com/photo-1550009158-9effb64fda70?q=80&w=800&auto=format&fit=crop" class="card-image" alt="Tech">
+            <a href="#" class="card-link add-item">Ver más electrónica</a>
+        </div>
+        
+        <div class="card">
+            <h2>Esenciales para tu hogar</h2>
+            <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=800&auto=format&fit=crop" class="card-image" alt="Home">
+            <a href="#" class="card-link add-item">Descubrir artículos</a>
+        </div>
+        
+        <div class="card">
+            <h2>Novedades en moda</h2>
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" class="card-image" alt="Fashion">
+            <a href="#" class="card-link add-item">Comprar ropa y accesorios</a>
+        </div>
+        
+        <div class="card">
+            <h2>Fitness y ejercicio</h2>
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop" class="card-image" alt="Fitness">
+            <a href="#" class="card-link add-item">Explorar equipamiento</a>
+        </div>
+    </main>
+
+    <script>
+        // Funcionalidad visual mejorada para el carrito
+        let count = 0;
+        const counterElement = document.getElementById('cart-counter');
+        const addButtons = document.querySelectorAll('.add-item');
+
+        addButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                count++;
+                
+                // Actualizar número
+                counterElement.textContent = count;
+                
+                // Efecto de rebote estético en el carrito
+                counterElement.style.transform = 'scale(1.4)';
+                counterElement.style.transition = 'transform 0.2s ease';
+                
+                setTimeout(() => {
+                    counterElement.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
